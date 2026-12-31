@@ -1,0 +1,60 @@
+{
+  "author": "A.R.J",
+  "build": {
+    "afterPack": "scripts/after-pack.js",
+    "appId": "dev.arj.arjo-markdown",
+    "deb": {
+      "depends": [
+        "libgtk-3-0 | libgtk-3-0t64",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0 | libatspi2.0-0t64",
+        "libdrm2",
+        "libgbm1",
+        "libasound2 | libasound2t64"
+      ]
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "assets/icon-*.png",
+      "assets/arj-*.webp",
+      "package.json",
+      "LICENSE",
+      "GUIDE.md"
+    ],
+    "linux": {
+      "category": "Utility",
+      "icon": "assets/icon-512.png",
+      "maintainer": "A.R.J <ARJ-CODEX@users.noreply.github.com>",
+      "synopsis": "Offline Markdown editor with preview and export for Linux.",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "productName": "ARJO Markdown"
+  },
+  "description": "ARJO Markdown: offline Markdown editor with live sanitized preview, outline/TOC, snippets, templates, standalone HTML and plain-text export for Linux.",
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "^24.13.3"
+  },
+  "homepage": "https://arj-apps.pages.dev",
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "main.js",
+  "name": "arjo-markdown",
+  "private": true,
+  "scripts": {
+    "dist:linux": "umask 022 && electron-builder --linux AppImage deb --x64",
+    "icons": "python3 scripts/generate-icons.py",
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "test:smoke": "ARJO_MARKDOWN_SMOKE=1 xvfb-run -a electron . --no-sandbox --disable-gpu"
+  },
+  "version": "1.0.0"
+}

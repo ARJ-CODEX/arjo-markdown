@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ARJO Markdown</title>
+<link rel="icon" href="../assets/icon-64.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="menuBtn" class="icon-btn" aria-label="Open menu" aria-expanded="false" title="Menu">☰</button>
+  <img class="brand-icon" src="../assets/icon-64.png" alt="">
+  <div class="brand-text">
+    <h1>ARJO Markdown</h1>
+    <p id="statusLine">Markdown editor with safe preview — fully offline</p>
+  </div>
+  <span id="saveState" class="save-state" role="status"></span>
+</header>
+<div id="backdrop" class="backdrop" hidden></div>
+<aside id="drawer" class="drawer" aria-label="Menu">
+  <div class="drawer-head">
+    <img class="brand-icon" src="../assets/icon-64.png" alt="">
+    <strong>ARJO Markdown</strong>
+    <button id="drawerClose" class="icon-btn" aria-label="Close menu">✕</button>
+  </div>
+  <nav class="drawer-nav"><button data-view="editor" class="nav-item is-active">Editor</button><button data-view="outline" class="nav-item">Outline</button><button data-view="export" class="nav-item">Export</button><button data-view="guide" class="nav-item">Guide</button></nav>
+  <div class="arj-menu-foot">
+    <nav class="arj-links" aria-label="A.R.J links"><a href="https://github.com/ARJ-CODEX" target="_blank" rel="noopener noreferrer" aria-label="A.R.J on GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a href="https://arj-apps.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="A.R.J apps" title="A.R.J apps"><img src="../assets/arj-home.webp" alt=""></a><a href="https://arj-donate.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Support A.R.J" title="Support A.R.J"><img src="../assets/arj-donate.webp" alt=""></a></nav>
+    <p class="arj-copy">© A.R.J</p>
+  </div>
+</aside>
+<main id="main">
+
+  <section id="view-editor" class="view is-active" aria-label="Editor">
+    <div class="panel">
+      <div class="toolbar">
+        <input id="titleInput" type="text" maxlength="120" placeholder="Document title" aria-label="Document title">
+        <select id="snippetSel" aria-label="Insert snippet"><option value="">Insert snippet…</option></select>
+        <select id="templateSel" aria-label="Load template"><option value="">Template…</option></select>
+      </div>
+      <div class="grid2">
+        <label class="field">Markdown<textarea id="mdText" class="tall" spellcheck="false"
+          placeholder="# Title&#10;&#10;Write **Markdown** here…"></textarea></label>
+        <div>
+          <p class="hint">Preview (raw HTML is escaped, unsafe links removed)</p>
+          <div id="preview" class="md-preview" aria-label="Preview"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="openBtn" class="btn" type="button">Open .md…</button>
+        <button id="saveMdBtn" class="btn btn-primary" type="button">Save Markdown…</button>
+        <button id="copyMdBtn" class="btn" type="button">Copy Markdown</button>
+      </div>
+      <div id="mdStats" class="stats" role="status"></div>
+    </div>
+  </section>
+  <section id="view-outline" class="view" aria-label="Outline">
+    <div class="panel">
+      <h2>Outline</h2>
+      <div id="outlineOut" class="output" aria-label="Heading outline"></div>
+      <div class="btn-row">
+        <button id="copyTocBtn" class="btn" type="button">Copy table of contents</button>
+        <button id="insertTocBtn" class="btn" type="button">Insert TOC at top</button>
+      </div>
+    </div>
+  </section>
+  <section id="view-export" class="view" aria-label="Export">
+    <div class="panel">
+      <h2>Export</h2>
+      <div class="btn-row">
+        <button id="exportHtmlBtn" class="btn btn-primary" type="button">Save standalone HTML…</button>
+        <button id="copyHtmlBtn" class="btn" type="button">Copy HTML fragment</button>
+        <button id="exportTextBtn" class="btn" type="button">Save plain text…</button>
+        <button id="copyTextBtn" class="btn" type="button">Copy plain text</button>
+      </div>
+      <p class="hint">The standalone HTML file carries its own styling and needs no
+        network. Links keep only http, https, mailto and in-page anchors.</p>
+      <label class="field">HTML fragment<textarea id="htmlOut" class="tall" spellcheck="false" readonly></textarea></label>
+    </div>
+  </section>
+
+  <section id="view-guide" class="view" aria-label="Guide">
+    <div class="panel guide">
+      <h2>ARJO Markdown guide</h2>
+      <h3>Editor</h3>
+      <p>Live preview with raw HTML escaped and unsafe link schemes removed. Snippets
+        insert at the cursor; templates load README, meeting-notes or blog starters.</p>
+      <h3>Supported</h3>
+      <p>Headings with anchors, bold/italic/strikethrough, code spans and fences, links,
+        images, lists and task lists, aligned tables, blockquotes, rules.</p>
+      <h3>Outline and export</h3>
+      <p>Copy or insert a table of contents. Export Markdown, standalone HTML with its
+        own styling, or plain text.</p>
+
+      <h3>Privacy</h3>
+      <p>Everything is offline. Your drafts are stored only in this app's data folder
+        on your computer. No account, no tracking, no network use.</p>
+      <h3>Keyboard</h3>
+      <p>Ctrl+1…Ctrl+4 switch views. Esc closes the menu or a dialog.</p>
+    </div>
+  </section>
+</main>
+<footer class="arj-footer">
+  <nav class="arj-links" aria-label="A.R.J links"><a href="https://github.com/ARJ-CODEX" target="_blank" rel="noopener noreferrer" aria-label="A.R.J on GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a href="https://arj-apps.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="A.R.J apps" title="A.R.J apps"><img src="../assets/arj-home.webp" alt=""></a><a href="https://arj-donate.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Support A.R.J" title="Support A.R.J"><img src="../assets/arj-donate.webp" alt=""></a></nav>
+  <p class="arj-copy">© A.R.J</p>
+</footer>
+<div id="toast" class="toast" hidden role="status">
+  <span id="toastText"></span>
+  <button id="toastUndo" class="btn btn-ghost" type="button" hidden>Undo</button>
+</div>
+<div id="modalBackdrop" class="backdrop modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle"></h2>
+    <p id="modalBody"></p>
+    <div class="btn-row modal-actions">
+      <button id="modalCancel" class="btn" type="button">Cancel</button>
+      <button id="modalConfirm" class="btn btn-danger" type="button">Confirm</button>
+    </div>
+  </div>
+</div>
+<script src="core.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>
